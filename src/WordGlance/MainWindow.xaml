@@ -1,0 +1,86 @@
+<Window x:Class="WordGlance.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WordGlance" Width="480" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="#F4F6F8" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24">
+    <TextBlock Text="WordGlance" FontSize="28" FontWeight="SemiBold" Foreground="#17364B"/>
+    <TextBlock Text="离线划词与截图识别 · Windows" Foreground="#596B78" Margin="0,3,0,18"/>
+    <Border Background="White" CornerRadius="10" Padding="16">
+      <StackPanel>
+        <CheckBox x:Name="EnabledCheck" Content="启用全局快捷键" FontWeight="SemiBold"
+                  Checked="EnabledChanged" Unchecked="EnabledChanged"/>
+        <TextBlock Text="划词查词" Margin="0,14,0,5" Foreground="#596B78"/>
+        <ComboBox x:Name="ShortcutCombo" Height="32" VerticalContentAlignment="Center" Padding="6,0"/>
+        <TextBlock x:Name="StatusText" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="#176D63"/>
+        <TextBlock Text="截图 OCR" Margin="0,14,0,5" Foreground="#596B78"/>
+        <ComboBox x:Name="OcrShortcutCombo" Height="32" VerticalContentAlignment="Center" Padding="6,0"/>
+        <TextBlock x:Name="OcrStatusText" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="#176D63"/>
+        <Button Content="应用快捷键" Click="ApplyClicked" Padding="12,6" Margin="0,12,0,0" HorizontalAlignment="Right"/>
+      </StackPanel>
+    </Border>
+    <Border Background="White" CornerRadius="10" Padding="16" Margin="0,12,0,0">
+      <StackPanel>
+        <TextBlock Text="本地 OCR 引擎" FontWeight="SemiBold" Foreground="#17364B"/>
+        <TextBlock x:Name="EngineText" TextWrapping="Wrap" Margin="0,6,0,8" Foreground="#596B78"/>
+        <WrapPanel>
+          <Button Content="重新检测" Click="RefreshEngineClicked" Padding="10,5" Margin="0,0,8,0"/>
+          <Button Content="选择 tesseract.exe" Click="BrowseEngineClicked" Padding="10,5" Margin="0,0,8,0"/>
+          <Button Content="开始截图" Click="CaptureClicked" Padding="10,5" Background="#DCEDE8"/>
+        </WrapPanel>
+      </StackPanel>
+    </Border>
+    <TextBlock Text="可选文本：先选词再按快捷键。图像文字：按截图快捷键，拖动框选，Esc 或右键取消。" TextWrapping="Wrap" Margin="0,14,0,10" Foreground="#374955"/>
+    <Border Background="White" CornerRadius="10" Padding="16">
+      <StackPanel>
+        <TextBlock Text="离线英汉词库" Foreground="#17364B" FontWeight="SemiBold"/>
+        <TextBlock x:Name="DictionaryText" Foreground="#596B78" TextWrapping="Wrap" Margin="0,6,0,8"/>
+        <WrapPanel>
+          <Button x:Name="ImportDictionaryButton" Content="导入英汉词库 CSV" Click="ImportDictionaryClicked" Padding="10,5" Margin="0,0,8,0"/>
+          <Button Content="自定义词条" Click="CustomWordsClicked" Padding="10,5"/>
+        </WrapPanel>
+        <TextBlock x:Name="ImportStatusText" Foreground="#596B78" TextWrapping="Wrap" Margin="0,5,0,0" MaxHeight="60"/>
+      </StackPanel>
+    </Border>
+    <Border Background="White" CornerRadius="10" Padding="16" Margin="0,12,0,0">
+      <Expander Header="在线翻译（可选）" Foreground="#17364B" FontWeight="SemiBold">
+        <StackPanel Margin="0,10,0,0" TextElement.FontWeight="Normal">
+          <CheckBox x:Name="TranslationEnabled" Content="启用在线翻译按钮"/>
+          <TextBlock Text="仅点击在线翻译时发送原文。支持 OpenAI 兼容 API。" Foreground="#596B78" TextWrapping="Wrap" Margin="0,6,0,8"/>
+          <TextBlock Text="Base URL（例如 https://服务地址/v1）" Margin="0,4,0,4"/>
+          <TextBox x:Name="TranslationUrl" Padding="6,4"/>
+          <TextBlock Text="Model Name" Margin="0,8,0,4"/>
+          <TextBox x:Name="TranslationModel" Padding="6,4"/>
+          <TextBlock Text="API Key（本机加密保存，可留空）" Margin="0,8,0,4"/>
+          <PasswordBox x:Name="TranslationKey" Padding="6,4"/>
+          <TextBlock Text="翻译提示词" Margin="0,8,0,4"/>
+          <TextBox x:Name="TranslationPrompt" AcceptsReturn="True" TextWrapping="Wrap" Height="85" VerticalScrollBarVisibility="Auto" Padding="6,4"/>
+          <WrapPanel Margin="0,10,0,0">
+            <Button Content="保存配置" Click="SaveTranslationClicked" Padding="10,5" Margin="0,0,8,0"/>
+            <Button x:Name="TestTranslationButton" Content="测试连接" Click="TestTranslationClicked" Padding="10,5"/>
+          </WrapPanel>
+          <TextBlock x:Name="TranslationStatus" TextWrapping="Wrap" Foreground="#596B78" Margin="0,6,0,0"/>
+        </StackPanel>
+      </Expander>
+    </Border>
+    <Border Background="White" CornerRadius="10" Padding="16" Margin="0,12,0,0">
+      <Expander Header="使用偏好" Foreground="#17364B" FontWeight="SemiBold">
+        <StackPanel Margin="0,10,0,0" TextElement.FontWeight="Normal">
+          <CheckBox x:Name="StartInTrayCheck" Content="启动时直接隐藏到托盘" Checked="PreferencesChanged" Unchecked="PreferencesChanged"/>
+          <TextBlock Text="普通查词弹窗停留时间（秒）" Margin="0,10,0,4"/>
+          <ComboBox x:Name="PopupSecondsCombo" SelectionChanged="PreferencesChanged" Padding="6,4"/>
+          <TextBlock x:Name="DataLocationText" TextWrapping="Wrap" Foreground="#596B78" Margin="0,10,0,0"/>
+          <Button Content="打开数据目录" Click="OpenDataFolderClicked" Padding="10,5" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Expander>
+    </Border>
+    <TextBlock x:Name="ActivityText" Foreground="#596B78" Margin="0,8,0,0" TextWrapping="Wrap" MaxHeight="72"/>
+    <Grid Margin="0,18,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Button Content="隐藏到托盘" Click="HideClicked" Padding="12,8" HorizontalAlignment="Left" Background="#DCEDE8"/>
+      <Button Grid.Column="1" Content="退出" Click="ExitClicked" Padding="17,8"/>
+    </Grid>
+  </StackPanel>
+  </ScrollViewer>
+</Window>

@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.dotnet-home/
+.vs/
+*.user
+.ocr-download/
+.milestone2-build/
+dist/
+**/UserData/
+
+.dictionary-source/
+ecdict.csv
+ecdict.mini.csv
+**/lexicon.db
+**/lexicon.db.*.tmp

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/WordGlance/WordGlance.csproj" />
+  <Project Path="tests/WordGlance.Tests/WordGlance.Tests.csproj" />
+</Solution>
